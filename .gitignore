@@ -1,9 +1,34 @@
+# Dependencies
 node_modules/
+
+# Build & TypeScript outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Runtime SQLite databases & logs
 artifacts/*.db
 artifacts/*.db-wal
 artifacts/*.db-shm
+*.log
+npm-debug.log*
+
+# Test coverage & temporary directories
+coverage/
+tmp/
+temp/
+unslop-story/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
-*.log
-.env
-coverage/
+Desktop.ini
