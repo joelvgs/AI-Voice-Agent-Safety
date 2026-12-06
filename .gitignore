@@ -1,0 +1,9 @@
+node_modules/
+artifacts/*.db
+artifacts/*.db-wal
+artifacts/*.db-shm
+.DS_Store
+Thumbs.db
+*.log
+.env
+coverage/

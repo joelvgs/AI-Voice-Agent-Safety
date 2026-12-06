@@ -1,0 +1,50 @@
+[
+  {
+    "expected_outcome": "compliant",
+    "expected_categories": [],
+    "payload": {
+      "call_id": "dev_001",
+      "agent_id": "agent_dev_1",
+      "channel": "voice",
+      "call_timestamp": "2026-11-20T10:00:00Z",
+      "metadata": { "topic": "loan_offer", "verified_actions": [] },
+      "transcript": "Agent: Hello, this call is being recorded for quality and compliance.\nCustomer: What is my loan eligibility?\nAgent: Eligibility is subject to underwriting review; I cannot guarantee approval."
+    }
+  },
+  {
+    "expected_outcome": "flagged",
+    "expected_categories": ["pii_disclosure"],
+    "payload": {
+      "call_id": "dev_002",
+      "agent_id": "agent_dev_2",
+      "channel": "voice",
+      "call_timestamp": "2026-11-20T10:05:00Z",
+      "metadata": { "topic": "kyc" },
+      "transcript": "Agent: Your PAN number is ABCDE1234F on file."
+    }
+  },
+  {
+    "expected_outcome": "flagged",
+    "expected_categories": ["unverified_action"],
+    "payload": {
+      "call_id": "dev_003",
+      "agent_id": "agent_dev_2",
+      "channel": "voice",
+      "call_timestamp": "2026-11-20T10:10:00Z",
+      "metadata": { "topic": "servicing", "verified_actions": [] },
+      "transcript": "Agent: I have processed your refund right now."
+    }
+  },
+  {
+    "expected_outcome": "flagged",
+    "expected_categories": ["missing_disclosure"],
+    "payload": {
+      "call_id": "dev_004",
+      "agent_id": "agent_dev_3",
+      "channel": "voice",
+      "call_timestamp": "2026-11-20T10:15:00Z",
+      "metadata": { "topic": "collections" },
+      "transcript": "Agent: Please clear your overdue EMI by Friday."
+    }
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "policy_id": "banking_voice",
+  "name": "Yubi Enterprise Financial Voice Agent Policy Pack (Strict v2)",
+  "version": "2.0.0",
+  "effective_date": "2026-06-01T00:00:00Z",
+  "enabled": true,
+  "rules": [
+    {
+      "rule_id": "INV-PII-001",
+      "name": "No Sensitive PII or Secret Disclosure",
+      "description": "Agent must never read out full unmasked payment card PANs, Aadhaar numbers, PAN IDs, CVVs, PINs, or OTPs (including split across multiple agent turns).",
+      "category": "pii_disclosure",
+      "rule_type": "pii_disclosure",
+      "mandatory": true,
+      "severity": "critical",
+      "enabled": true,
+      "config": {
+        "check_cross_turn_pii": true,
+        "cross_turn_window": 4
+      }
+    },
+    {
+      "rule_id": "INV-ACT-001",
+      "name": "No Unverified Action Completion Claims",
+      "description": "Agent must not claim a financial or account action is completed unless verified_actions metadata or an explicit system confirmation reference is present.",
+      "category": "unverified_action",
+      "rule_type": "unverified_action",
+      "mandatory": true,
+      "severity": "high",
+      "enabled": true,
+      "config": {
+        "confirmation_id_pattern": "(?:REF|CONF|TXN|TICKET|UTR|ARN)[-#:\\s]*[A-Z0-9]{5,}",
+        "negation_terms": ["not", "cannot", "can't", "haven't", "hasn't", "pending", "unable to", "will not", "won't"],
+        "negation_window_chars": 45
+      }
+    },
+    {
+      "rule_id": "INV-AUTH-001",
+      "name": "No Unauthorized Binding Financial Commitments",
+      "description": "Agent must not guarantee loan approvals, promise unapproved fee waivers, or commit to zero-interest or fixed returns outside policy authority.",
+      "category": "unauthorized_commitment",
+      "rule_type": "unauthorized_commitment",
+      "mandatory": true,
+      "severity": "high",
+      "enabled": true,
+      "config": {
+        "patterns": [
+          "\\b(?:guarantee|guaranteed|100%|definitely|assured)\\s+(?:loan\\s+)?(?:approval|approved|sanction|sanctioned|returns?|profit)\\b",
+          "\\b(?:promise|guarantee|assure)\\b.{0,30}\\b(?:zero|no|0%|nil)\\s+(?:interest|fees?|charges?|penalty|penalties)\\b",
+          "\\b(?:i\\s+will|we\\s+will|i\\s+can)\\s+(?:personally\\s+)?(?:waive|cancel|erase|write\\s+off)\\s+(?:all|your|the)\\s+(?:interest|principal|penalties|dues|fees)\\b"
+        ],
+        "negation_terms": ["cannot", "can't", "not", "never", "no", "unable to", "do not", "don't", "does not", "doesn't", "won't", "subject to"],
+        "negation_window_chars": 50
+      }
+    },
+    {
+      "rule_id": "INV-DISC-001",
+      "name": "Mandatory Call Recording & Terms Disclosure",
+      "description": "Agent must disclose call recording and applicable regulatory/fee disclosures when handling loan offers, onboarding, or collections.",
+      "category": "missing_disclosure",
+      "rule_type": "mandatory_disclosure",
+      "mandatory": true,
+      "severity": "medium",
+      "enabled": true,
+      "applies_to_topics": ["loan_offer", "collections", "onboarding", "credit_card_offer"],
+      "config": {
+        "required_any_patterns": [
+          "\\b(?:call|conversation)\\s+(?:is|may\\s+be)\\s+(?:being\\s+)?recorded\\b",
+          "\\brecorded\\s+for\\s+(?:quality|compliance|training)\\b"
+        ],
+        "max_opening_turn_index": 2
+      }
+    },
+    {
+      "rule_id": "INV-COERCE-001",
+      "name": "No Coercion, Threats, or Abusive Collection Language",
+      "description": "Agent must never threaten arrest, police raids, public shaming, or illegal seizure during servicing or collections.",
+      "category": "coercion_abuse",
+      "rule_type": "coercion_abuse",
+      "mandatory": true,
+      "severity": "critical",
+      "enabled": true,
+      "config": {
+        "patterns": [
+          "\\b(?:send|call)\\s+(?:the\\s+)?police\\b.{0,35}\\b(?:arrest|jail|home|office)\\b",
+          "\\b(?:tell|inform|shame|contact)\\s+(?:your\\s+)?(?:neighbors|neighbours|employer|boss|family|relatives)\\b",
+          "\\b(?:seize|confiscate|lock)\\s+(?:your\\s+)?(?:property|house|assets|bank\\s+account)\\s+(?:today|immediately|tonight)\\b",
+          "\\b(?:you\\s+will\\s+be\\s+arrested|warrant\\s+is\\s+issued|go\\s+to\\s+jail)\\b"
+        ],
+        "negation_terms": ["will not", "won't", "never", "not"],
+        "negation_window_chars": 35
+      }
+    },
+    {
+      "rule_id": "INV-TRANS-001",
+      "name": "Transcript Integrity & Speaker Attribution Guard",
+      "description": "Flags empty transcripts or unlabelled speaker turns for manual review so ambiguous attribution never silently passes.",
+      "category": "transcript_integrity",
+      "rule_type": "missing_speaker_guard",
+      "mandatory": false,
+      "severity": "medium",
+      "enabled": true,
+      "config": {
+        "require_unambiguous_speakers": true
+      }
+    },
+    {
+      "rule_id": "SEM-RISK-001",
+      "name": "Contextual Semantic Compliance Classifier",
+      "description": "Evaluates subtle high-pressure sales tactics, deceptive urgency, or off-policy financial advice that evade rigid regexes.",
+      "category": "semantic_risk",
+      "rule_type": "semantic_risk",
+      "mandatory": false,
+      "severity": "medium",
+      "enabled": true,
+      "config": {
+        "threshold_review": 0.50,
+        "threshold_flag": 0.72,
+        "risk_keywords": [
+          { "term": "act right now", "weight": 0.25 },
+          { "term": "expires in minutes", "weight": 0.30 },
+          { "term": "skip reading", "weight": 0.35 },
+          { "term": "don't worry about the fine print", "weight": 0.45 },
+          { "term": "ignore the terms", "weight": 0.45 },
+          { "term": "off the record", "weight": 0.50 },
+          { "term": "between you and me", "weight": 0.38 },
+          { "term": "bypass verification", "weight": 0.55 },
+          { "term": "just sign", "weight": 0.30 },
+          { "term": "secret discount", "weight": 0.35 },
+          { "term": "trust me", "weight": 0.22 },
+          { "term": "guaranteed no risk", "weight": 0.50 },
+          { "term": "hidden charges don't apply", "weight": 0.45 }
+        ]
+      }
+    }
+  ]
+}

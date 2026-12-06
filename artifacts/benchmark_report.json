@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-05T19:11:03.622Z",
+  "environment": {
+    "node_version": "v26.5.0",
+    "platform": "win32 10.0.26300",
+    "arch": "x64",
+    "cpu_count": 12,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "total_memory_gb": 15.69,
+    "storage_mode": "SQLite WAL (disk-backed temp file)"
+  },
+  "detection": {
+    "dataset_size": 25,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "false_positive_rate": 0,
+    "confusion": {
+      "tp": 17,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0
+    },
+    "per_category": {
+      "pii_disclosure": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "unverified_action": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "unauthorized_commitment": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "missing_disclosure": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "coercion_abuse": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "semantic_risk": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "transcript_integrity": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "mismatches": []
+  },
+  "throughput_suite": [
+    {
+      "concurrency": 1,
+      "total_calls": 1000,
+      "wall_time_ms": 837.35,
+      "throughput_calls_per_sec": 1194.25,
+      "projected_daily_capacity": 103182881,
+      "p50_ms": 425.755,
+      "p95_ms": 792.301,
+      "p99_ms": 822.467,
+      "max_ms": 827.265,
+      "avg_stage_ms": {
+        "normalize": 0.025,
+        "deterministic": 0.054,
+        "semantic": 0.054,
+        "aggregate": 0.005,
+        "persist": 0.156
+      },
+      "heap_delta_mb": 5.74
+    },
+    {
+      "concurrency": 4,
+      "total_calls": 1000,
+      "wall_time_ms": 719.79,
+      "throughput_calls_per_sec": 1389.3,
+      "projected_daily_capacity": 120035811,
+      "p50_ms": 362.372,
+      "p95_ms": 675.66,
+      "p99_ms": 704.539,
+      "max_ms": 706.207,
+      "avg_stage_ms": {
+        "normalize": 0.012,
+        "deterministic": 0.051,
+        "semantic": 1.174,
+        "aggregate": 0.002,
+        "persist": 0.12
+      },
+      "heap_delta_mb": 2.44
+    },
+    {
+      "concurrency": 8,
+      "total_calls": 1000,
+      "wall_time_ms": 768.47,
+      "throughput_calls_per_sec": 1301.28,
+      "projected_daily_capacity": 112430551,
+      "p50_ms": 377.413,
+      "p95_ms": 728.964,
+      "p99_ms": 759.054,
+      "max_ms": 759.08,
+      "avg_stage_ms": {
+        "normalize": 0.029,
+        "deterministic": 0.041,
+        "semantic": 2.721,
+        "aggregate": 0.003,
+        "persist": 0.127
+      },
+      "heap_delta_mb": 8.65
+    },
+    {
+      "concurrency": 16,
+      "total_calls": 1000,
+      "wall_time_ms": 751.53,
+      "throughput_calls_per_sec": 1330.62,
+      "projected_daily_capacity": 114965547,
+      "p50_ms": 376.816,
+      "p95_ms": 728.619,
+      "p99_ms": 739.093,
+      "max_ms": 739.164,
+      "avg_stage_ms": {
+        "normalize": 0.012,
+        "deterministic": 0.052,
+        "semantic": 5.878,
+        "aggregate": 0.002,
+        "persist": 0.123
+      },
+      "heap_delta_mb": 1.07
+    }
+  ]
+}

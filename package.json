@@ -1,0 +1,18 @@
+{
+  "name": "yubi-voice-agent-safety",
+  "version": "1.0.0",
+  "description": "AI Voice Agent Safety & Invariant Verification Platform (Yubi Engineering Campus Challenge - Problem 4)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/cli.ts run",
+    "serve": "node src/cli.ts serve",
+    "benchmark": "node src/cli.ts benchmark",
+    "test": "node --test tests/*.test.ts"
+  },
+  "author": "Joel Varghese (VIT - 23BCE11726)",
+  "license": "MIT"
+}
